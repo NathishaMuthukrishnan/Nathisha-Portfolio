@@ -8,7 +8,7 @@
 
 /* CSS Custom Variables for Theme */
 :root {
-  --bg-primary: #F7F5EF;
+  --bg-primary: #eaeef3;
   --bg-secondary: #ffffff;
   --bg-card: #ffffff;
   --bg-hover: #f1f5f9;
@@ -51,7 +51,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 70px;
 }
 
 body {
@@ -102,7 +102,7 @@ ul {
 }
 
 .section {
-  padding: 100px 0 80px;
+  padding: 24px 0 64px;
   position: relative;
   background-color: transparent;
 }
@@ -187,6 +187,28 @@ ul {
   color: var(--text-muted);
   cursor: not-allowed;
   opacity: 0.8;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.75;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: btn-spin 0.7s linear infinite;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .badge {
@@ -297,7 +319,7 @@ ul {
 /* Hero Section */
 .hero {
   min-height: 100vh;
-  padding-top: 140px;
+  padding-top: 90px;
   display: flex;
   align-items: center;
   background: radial-gradient(circle at 85% 15%, var(--accent-light) 0%, transparent 45%);
@@ -1124,6 +1146,11 @@ ul {
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
 }
 
+.form-input.input-error,
+.form-textarea.input-error {
+  border-color: #ef4444;
+}
+
 .form-textarea {
   resize: vertical;
   min-height: 120px;
@@ -1227,7 +1254,7 @@ ul {
 
 @media (max-width: 768px) {
   .section {
-    padding: 80px 0 60px;
+    padding: 20px 0 50px;
   }
   
   .section-title {
@@ -1383,5 +1410,41 @@ ul {
   .internship-card,
   .contact-form-card {
     padding: 24px;
+  }
+}
+
+/* Glitter Cursor & Sprinkling Trail */
+@media (pointer: fine) {
+  body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26' fill='none'%3E%3Cpath d='M4 3L11.5 20L14.2 13.8L20.5 11L4 3Z' fill='%23ffffff' stroke='%234f46e5' stroke-width='1.75' stroke-linejoin='round'/%3E%3Cpath d='M20 3.5L20.8 5.7L23 6.5L20.8 7.3L20 9.5L19.2 7.3L17 6.5L19.2 5.7L20 3.5Z' fill='%23818cf8'/%3E%3Cpath d='M16 17L16.5 18.3L17.8 18.8L16.5 19.3L16 20.6L15.5 19.3L14.2 18.8L15.5 18.3L16 17Z' fill='%234f46e5'/%3E%3C/svg%3E") 4 3, auto;
+  }
+
+  a,
+  button,
+  [role="button"],
+  .btn,
+  .nav-link,
+  .social-link {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26' fill='none'%3E%3Cpath d='M4 3L11.5 20L14.2 13.8L20.5 11L4 3Z' fill='%234f46e5' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M20 3.5L20.9 5.9L23.3 6.8L20.9 7.7L20 10.1L19.1 7.7L16.7 6.8L19.1 5.9L20 3.5Z' fill='%236366f1'/%3E%3C/svg%3E") 4 3, pointer;
+  }
+
+  input,
+  textarea {
+    cursor: text;
+  }
+}
+
+.cursor-glitter-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .cursor-glitter-canvas {
+    display: none;
   }
 }
